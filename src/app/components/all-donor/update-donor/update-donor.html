@@ -1,0 +1,34 @@
+<p>update-donor works!</p>
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-warning text-dark">
+      <h3 class="mb-0">עדכון פרטי תורם (מזהה: {{donorId}})</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="updateForm" (ngSubmit)="onUpdate()">
+        <!-- שדה ID חבוי כי הוא נדרש לעדכון בשרת -->
+        <input type="hidden" formControlName="id">
+
+        <div class="mb-3">
+          <label class="form-label">שם התורם</label>
+          <input type="text" formControlName="name" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">אימייל</label>
+          <input type="email" formControlName="email" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">טלפון</label>
+          <input type="text" formControlName="phone" class="form-control">
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/donors">ביטול</button>
+          <button type="submit" class="btn btn-warning" [disabled]="updateForm.invalid">עדכן נתונים</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

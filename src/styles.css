@@ -1,0 +1,24 @@
+/* עיצוב כללי לדפים */
+.about-page, .packages-page {
+  direction: rtl;
+  min-height: 80vh;
+}
+
+/* דף חבילות */
+.package-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+  }
+  
+  ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f8f9fa;
+    &:last-child { border-bottom: none; }
+  }
+}
+
+.price {
+  color: #6c5ce7;
+}

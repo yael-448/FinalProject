@@ -1,0 +1,34 @@
+<p>add-donor works!</p>
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h3 class="mb-0">הוספת תורם חדש</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="donorForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">שם התורם</label>
+          <input type="text" formControlName="name" class="form-control" placeholder="הכנס שם מלא">
+          <small class="text-danger" *ngIf="donorForm.get('name')?.touched && donorForm.get('name')?.invalid">שם הוא שדה חובה</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">אימייל</label>
+          <input type="email" formControlName="email" class="form-control" placeholder="example@mail.com">
+          <small class="text-danger" *ngIf="donorForm.get('email')?.touched && donorForm.get('email')?.invalid">אימייל לא תקין</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">טלפון</label>
+          <input type="text" formControlName="phone" class="form-control" placeholder="05XXXXXXXX">
+          <small class="text-danger" *ngIf="donorForm.get('phone')?.touched && donorForm.get('phone')?.invalid">מספר טלפון לא תקין</small>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/donors">ביטול</button>
+          <button type="submit" class="btn btn-success" [disabled]="donorForm.invalid">שמור תורם</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

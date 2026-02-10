@@ -1,0 +1,138 @@
+<!-- <div class="add-gift-page py-5">
+  <div class="container">
+    <div class="card add-card border-0 shadow-lg mx-auto">
+      
+      <div class="card-header bg-success text-white text-center p-4">
+        <h2 class="fw-bold mb-0">🎁 הוספת מתנה חדשה</h2>
+        <p class="mb-0 opacity-75">מלאי את פרטי המתנה כדי להוסיף אותה לקטלוג</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4" *ngIf="giftForm.value.imageUrl">
+          <div class="preview-container shadow-sm mx-auto">
+            <img [src]="giftForm.value.imageUrl" class="img-fluid" alt="Preview">
+            <span class="preview-label">תצוגה מקדימה</span>
+          </div>
+        </div>
+
+        <form [formGroup]="giftForm" (ngSubmit)="submitForm()">
+          
+          <div class="form-floating mb-3">
+            <input type="text" id="name" formControlName="name" class="form-control" placeholder="שם המתנה">
+            <label for="name">שם המתנה</label>
+            <div *ngIf="giftForm.get('name')?.invalid && giftForm.get('name')?.touched" class="text-danger small mt-1">
+              שם המתנה הוא שדה חובה
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="number" id="ticketPrice" formControlName="ticketPrice" class="form-control" placeholder="מחיר">
+                <label for="ticketPrice">מחיר כרטיס (₪)</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="number" id="categoryId" formControlName="categoryId" class="form-control" placeholder="קטגוריה">
+                <label for="categoryId">קוד קטגוריה</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="number" id="donorId" formControlName="donorId" class="form-control" placeholder="תורם">
+            <label for="donorId">קוד תורם</label>
+          </div>
+
+          <div class="form-floating mb-4">
+            <input type="text" id="imageUrl" formControlName="imageUrl" class="form-control" placeholder="URL">
+            <label for="imageUrl">קישור לתמונה (URL)</label>
+          </div>
+
+          <div class="d-flex gap-3 mt-4">
+            <button type="submit" [disabled]="giftForm.invalid" class="btn btn-save flex-grow-1 shadow-sm">
+              <i class="bi bi-check-circle me-1"></i> שמור מתנה
+            </button>
+            <button type="button" class="btn btn-cancel px-4" (click)="cancel()">
+              ביטול
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div> -->
+<div class="add-gift-page py-5">
+  <div class="container">
+    <div class="card add-card border-0 shadow-lg mx-auto" style="max-width: 600px;">
+      
+      <div class="card-header bg-success text-white text-center p-4">
+        <h2 class="fw-bold mb-0">🎁 הוספת מתנה חדשה</h2>
+        <p class="mb-0 opacity-75">מלאי את פרטי המתנה והתורם</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5">
+        <form [formGroup]="giftForm" (ngSubmit)="submitForm()">
+          
+          <!-- שם המתנה -->
+          <div class="form-floating mb-3">
+            <input type="text" id="name" formControlName="name" class="form-control" placeholder="שם המתנה">
+            <label for="name">שם המתנה</label>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <!-- מחיר כרטיס -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="number" id="ticketPrice" formControlName="ticketPrice" class="form-control">
+                <label for="ticketPrice">מחיר כרטיס (₪)</label>
+              </div>
+            </div>
+            
+            <!-- בחירת קטגוריה -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select id="categoryId" formControlName="categoryId" class="form-select">
+                  <option [ngValue]="null" disabled>בחר קטגוריה</option>
+                  <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+                </select>
+                <label for="categoryId">קטגוריה</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- בחירת תורם מתוך רשימה -->
+          <div class="form-floating mb-3">
+            <select id="donorId" formControlName="donorId" class="form-select">
+              <option [ngValue]="null" disabled>בחר תורם מהרשימה</option>
+              <option *ngFor="let donor of donors" [value]="donor.id">{{ donor.name }} ({{ donor.phone }})</option>
+            </select>
+            <label for="donorId">תורם המתנה</label>
+          </div>
+
+          <!-- תיאור מתנה (אופציונלי) -->
+          <div class="form-floating mb-3">
+            <textarea id="description" formControlName="description" class="form-control" style="height: 100px"></textarea>
+            <label for="description">תיאור קצר</label>
+          </div>
+
+          <!-- קישור לתמונה -->
+          <div class="form-floating mb-4">
+            <input type="text" id="imageUrl" formControlName="imageUrl" class="form-control" placeholder="URL">
+            <label for="imageUrl">קישור לתמונה (URL)</label>
+          </div>
+
+          <div class="d-flex gap-3">
+            <button type="submit" [disabled]="giftForm.invalid" class="btn btn-success flex-grow-1 py-3 fw-bold shadow-sm">
+              שמור מתנה
+            </button>
+            <button type="button" class="btn btn-outline-secondary px-4" (click)="cancel()">
+              ביטול
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

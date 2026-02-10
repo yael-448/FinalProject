@@ -1,0 +1,237 @@
+<!-- 
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top" dir="rtl">
+  <div class="container">
+    
+
+    <a class="navbar-brand d-flex align-items-center" routerLink="/gifts">
+      <img src="assets/logo.png" alt="Logo" class="logo-img me-2" style="height: 40px;">
+      <span class="fw-bold text-primary ms-2">מכירה סינית</span>
+    </a>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
+        
+    
+        <li class="nav-item"><a class="nav-link" routerLink="/gifts" routerLinkActive="active">כל המתנות</a></li>
+
+   
+        <ng-container *ngIf="authService.isManager()">
+          <li class="nav-item">
+            <a class="nav-link text-primary" routerLink="/gifts/add" routerLinkActive="active">➕ הוספת מתנה</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger fw-bold" routerLink="/admin/purchases" routerLinkActive="active">📊 ניהול רכישות</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger fw-bold" routerLink="/donors" routerLinkActive="active">👥 תורמים</a>
+          </li>
+        </ng-container>
+
+        
+        <li class="nav-item"><a class="nav-link" routerLink="/packages" routerLinkActive="active">חבילות</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/about" routerLinkActive="active">מי אנחנו?</a></li>
+      </ul>
+
+  
+      <div class="d-flex align-items-center user-section" *ngIf="authService.currentUser() as user">
+        <span class="me-3 text-dark">
+          שלום, <strong class="text-primary">{{ user.name }}</strong>
+          <span *ngIf="authService.isManager()" class="badge bg-info ms-1">מנהל</span>
+        </span>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3 ms-2" (click)="logout()">
+          <i class="bi bi-box-arrow-right"></i> התנתק
+        </button>
+      </div>
+
+    
+      <div *ngIf="!authService.currentUser()">
+        <a routerLink="/login" class="btn btn-primary btn-sm rounded-pill px-3">התחברות</a>
+      </div>
+    </div>
+
+   
+    <div class="cart-wrapper ms-3" *ngIf="!authService.isManager()">
+      <div class="cart-icon" (click)="onCartClick()" style="cursor:pointer; position:relative;">
+        <span style="font-size: 2rem;">🛒</span>
+        <ng-container *ngIf="(cartService.cartCount$ | async) as count">
+          <span class="badge bg-danger rounded-circle" *ngIf="count > 0" 
+                style="position:absolute; top:0; right:0; transform: translate(25%, -25%);">
+            {{ count }}
+          </span>
+        </ng-container>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<ng-container *ngIf="!authService.isManager()">
+  
+  
+  <div class="modal fade show" tabindex="-1" [ngClass]="{'d-block': showCartPopup}" *ngIf="showCartPopup" style="background:rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-lg modal-dialog-centered" dir="rtl">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">הסל שלי</h5>
+          <button type="button" class="btn-close btn-close-white ms-0 me-auto" (click)="closeCartPopup()"></button>
+        </div>
+        <div class="modal-body">
+          <div *ngIf="giftCartSuccess" class="alert alert-success text-center">{{ giftCartSuccess }}</div>
+          
+          <ng-container *ngIf="cart && cart.items && cart.items.length > 0; else emptyCart">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>מוצר</th>
+                    <th class="text-center">מחיר</th>
+                    <th class="text-center">כמות</th>
+                    <th class="text-center">סה"כ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of cart.items">
+                    <td class="fw-bold">{{ item.giftName }}</td>
+                    <td class="text-center">{{ item.giftPrice }} ₪</td>
+                    <td class="text-center">{{ item.quantity }}</td>
+                    <td class="text-center text-primary fw-bold">{{ item.totalPrice }} ₪</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-start fs-5 mt-3">
+              סה"כ לתשלום: <span class="text-primary fw-bold">{{ cart.totalCartPrice }} ₪</span>
+            </div>
+          </ng-container>
+
+          <ng-template #emptyCart>
+            <div class="text-center py-4">
+              <div class="mb-2" style="font-size: 3rem;">🛒</div>
+              <p class="text-muted">הסל שלך עדיין ריק...</p>
+            </div>
+          </ng-template>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary px-4" (click)="goToCartPage()" [disabled]="!cart?.items?.length">מעבר לקופה</button>
+          <button class="btn btn-secondary" (click)="closeCartPopup()">המשך בקנייה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade show" tabindex="-1" [ngClass]="{'d-block': showGiftCartPopup}" *ngIf="showGiftCartPopup" style="background:rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-lg modal-dialog-centered" dir="rtl">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">המוצר נוסף בהצלחה!</h5>
+          <button type="button" class="btn-close btn-close-white ms-0 me-auto" (click)="closeGiftCartPopup()"></button>
+        </div>
+        <div class="modal-body">
+          <ng-container *ngIf="giftCartLoading">
+            <div class="text-center py-4"><div class="spinner-border text-success"></div></div>
+          </ng-container>
+          <ng-container *ngIf="!giftCartLoading && giftCart && giftCart.items && giftCart.items.length > 0; else emptyGiftCart">
+             <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <tbody>
+                  <tr *ngFor="let item of giftCart.items">
+                    <td class="fw-bold">{{ item.giftName }}</td>
+                    <td class="text-center">{{ item.quantity }} יחידות</td>
+                    <td class="text-center text-success fw-bold">{{ item.totalPrice }} ₪</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-start fw-bold fs-5">סה"כ בסל: {{ giftCart.totalCartPrice }} ₪</div>
+          </ng-container>
+          <ng-template #emptyGiftCart>
+            <div class="alert alert-info text-center">הסל ריק</div>
+          </ng-template>
+          <div *ngIf="giftCartError" class="alert alert-danger text-center">{{ giftCartError }}</div>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-success w-100 mb-2" (click)="goToCartPage(); closeGiftCartPopup()">לסל הקניות ותשלום</button>
+          <button class="btn btn-outline-secondary w-100" (click)="closeGiftCartPopup()">המשך בבחירת מתנות</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade show" tabindex="-1" [ngClass]="{'d-block': showLoginPopup}" *ngIf="showLoginPopup" style="background:rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered" dir="rtl">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title">אופס! אינך מחוברת</h5>
+          <button type="button" class="btn-close ms-0 me-auto" (click)="closeLoginPopup()"></button>
+        </div>
+        <div class="modal-body text-center py-4">
+          <div class="mb-3" style="font-size: 3rem;">👤</div>
+          <p class="fs-5">כדי להוסיף מתנות לסל ולבצע רכישה, עליך להיות מחוברת למערכת.</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-primary w-100 mb-2" (click)="goToRegister()">הרשמה מהירה</button>
+          <button class="btn btn-outline-primary w-100" routerLink="/login" (click)="closeLoginPopup()">התחברות</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ng-container> -->
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top" dir="rtl">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" routerLink="/gifts">
+      <img src="assets/logo.png" alt="Logo" style="height: 40px;">
+      <span class="fw-bold text-primary ms-2">מכירה סינית</span>
+    </a>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto fw-semibold">
+        <li class="nav-item"><a class="nav-link" routerLink="/gifts">כל המתנות</a></li>
+        
+        <li class="nav-item"><a class="nav-link text-success" routerLink="/results">🏆 תוצאות</a></li>
+
+        <ng-container *ngIf="authService.isManager()">
+          <li class="nav-item">
+            <a class="nav-link text-warning fw-bold" routerLink="/admin/raffle">🎲 ביצוע הגרלה</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger" routerLink="/admin/purchases">📊 רכישות</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger" routerLink="/donors">👥 תורמים</a>
+          </li>
+        </ng-container>
+
+        <li class="nav-item"><a class="nav-link" routerLink="/packages">חבילות</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center" *ngIf="authService.currentUser() as user">
+        <span class="me-3">שלום, <strong>{{ user.name }}</strong></span>
+        <button class="btn btn-outline-danger btn-sm rounded-pill" (click)="logout()">התנתק</button>
+      </div>
+      
+      <div *ngIf="!authService.currentUser()">
+        <a routerLink="/login" class="btn btn-primary btn-sm rounded-pill">התחברות</a>
+      </div>
+    </div>
+
+    <div class="cart-wrapper ms-3" *ngIf="!authService.isManager() && !isRaffleStarted">
+      <div class="cart-icon" (click)="onCartClick()" style="cursor:pointer; position:relative;">
+        <span style="font-size: 1.8rem;">🛒</span>
+        <span class="badge bg-danger rounded-circle position-absolute top-0 start-100 translate-middle" 
+              *ngIf="(cartService.cartCount$ | async) as count">
+          {{ count }}
+        </span>
+      </div>
+    </div>
+  </div>
+</nav>

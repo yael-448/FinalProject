@@ -1,0 +1,29 @@
+<div class="container mt-5 text-center" dir="rtl">
+  <h1 class="display-4 fw-bold text-primary mb-2">🎉 הכריזו על הזוכים! 🎉</h1>
+  <p class="lead text-muted mb-5">ברכות חמות לכל הזוכים המאושרים במכירה הסינית שלנו</p>
+
+  <div *ngIf="isLoading" class="spinner-border text-primary"></div>
+
+  <div class="row g-4" *ngIf="!isLoading && winners.length > 0">
+    <div class="col-md-4" *ngFor="let w of winners">
+      <div class="card h-100 shadow border-0 overflow-hidden result-card">
+        <div class="bg-primary p-3 text-white">
+          <h4 class="mb-0">{{ w.giftName }}</h4>
+        </div>
+        <div class="card-body py-5">
+          <div class="trophy-icon mb-3">🏆</div>
+          <p class="text-muted mb-1 small">והזוכה הוא/היא:</p>
+          <h2 class="fw-bold text-success">{{ w.winnerName }}</h2>
+        </div>
+        <div class="card-footer bg-light border-0">
+          <small class="text-muted">הודעה נשלחה לזוכה במייל</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && winners.length === 0" class="alert alert-info shadow-sm py-5">
+     <h3>ההגרלה טרם התקיימה...</h3>
+     <p>חזרו אלינו בקרוב כדי לראות מי זכה!</p>
+  </div>
+</div>

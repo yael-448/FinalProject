@@ -1,0 +1,99 @@
+<!-- <div class="container mt-5" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold">ניהול רכישות</h2>
+    <div class="btn-group">
+      <button class="btn btn-outline-primary" (click)="sortByPrice()">💎 היקרה ביותר</button>
+      <button class="btn btn-outline-primary" (click)="sortByPopularity()">🔥 הכי הרבה פריטים</button>
+    </div>
+  </div>
+
+  <div class="table-responsive shadow rounded-4 bg-white" *ngIf="!isLoading">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>תאריך</th>
+          <th>שם הרוכש</th>
+          <th>מתנות</th>
+          <th class="text-center">סה"כ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of purchases">
+          <td>{{ p.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <div class="fw-bold text-dark">{{ p.user?.name || 'טוען שם...' }}</div>
+            <div class="small text-muted">{{ p.user?.email }}</div>
+          </td>
+          <td>
+            <span *ngFor="let item of p.cart?.items" class="badge bg-light text-dark border me-1">
+              {{ item.gift?.name }} (x{{ item.quantity }})
+            </span>
+          </td>
+          <td class="text-center fw-bold text-success">
+            {{ p.totalAmount }} ₪
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> -->
+
+<div class="container mt-5" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="text-primary fw-bold mb-0">🛒 ניהול רכישות</h2>
+      <p class="text-muted">צפייה בכל ההזמנות שבוצעו במערכת</p>
+    </div>
+    
+    <div class="btn-group shadow-sm">
+      <button class="btn btn-white border" (click)="sortByPrice()">💎 היקרה ביותר</button>
+      <button class="btn btn-white border" (click)="sortByPopularity()">🔥 הכי הרבה פריטים</button>
+      <button class="btn btn-light border" (click)="resetList()">🔄 רענן</button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">טוען נתונים...</p>
+  </div>
+
+  <div class="table-responsive shadow-lg rounded-4 bg-white" *ngIf="!isLoading">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th class="ps-4">תאריך ושעה</th>
+          <th>פרטי הרוכש</th>
+          <th>פירוט מתנות</th>
+          <th class="text-center">סה"כ לתשלום</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of purchases">
+          <td class="ps-4">
+            <div class="fw-bold">{{ p.createdAt | date:'dd/MM/yyyy' }}</div>
+            <div class="small text-muted">{{ p.createdAt | date:'HH:mm' }}</div>
+          </td>
+          <td>
+            <div class="fw-bold text-dark">{{ p.user?.firstName }} {{ p.user?.lastName }}</div>
+            <div class="small text-muted"><i class="bi bi-envelope me-1"></i> {{ p.user?.email }}</div>
+            <div class="small text-primary"><i class="bi bi-telephone me-1"></i> {{ p.user?.phone || 'אין טלפון' }}</div>
+          </td>
+          <td>
+            <div class="d-flex flex-wrap gap-1">
+              <span *ngFor="let item of p.cart?.items" class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3">
+                {{ item.gift?.name || 'מתנה' }} <span class="fw-bold">x{{ item.quantity }}</span>
+              </span>
+            </div>
+          </td>
+          <td class="text-center">
+            <span class="fs-5 fw-bold text-success">{{ p.totalAmount }} ₪</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="purchases.length === 0" class="text-center py-5">
+      <p class="fs-4 text-muted">עדיין לא בוצעו רכישות במערכת.</p>
+    </div>
+  </div>
+</div>

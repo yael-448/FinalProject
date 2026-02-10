@@ -1,0 +1,62 @@
+<div class="register-wrapper d-flex align-items-center justify-content-center">
+  <div class="register-card shadow-lg border-0">
+    
+    <div class="register-header text-center">
+      <div class="icon-circle mb-3">
+        <i class="bi bi-person-plus"></i>
+      </div>
+      <h2 class="fw-bold">יצירת חשבון חדש</h2>
+      <p class="text-muted">הצטרפי אלינו והתחילי לזכות במתנות</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="register-form p-4">
+      
+      <div class="mb-3">
+        <label class="form-label fw-semibold">שם מלא</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-person"></i></span>
+          <input type="text" name="name" [(ngModel)]="userData.name" 
+                 class="form-control border-start-0 bg-light" placeholder="ישראל ישראלי" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">טלפון</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone"></i></span>
+          <input type="tel" name="phone" [(ngModel)]="userData.phone" 
+                 class="form-control border-start-0 bg-light" placeholder="050-0000000" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">אימייל</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+          <input type="email" name="email" [(ngModel)]="userData.email" 
+                 class="form-control border-start-0 bg-light" placeholder="name@example.com" required>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">סיסמה</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-key"></i></span>
+          <input type="password" name="password" [(ngModel)]="userData.password" 
+                 class="form-control border-start-0 bg-light" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="!registerForm.valid" class="btn btn-success w-100 py-2 fw-bold shadow-sm">
+        צור חשבון
+      </button>
+
+      <div class="text-center mt-4">
+        <p class="mb-0">משתמשת קיימת? 
+          <a routerLink="/login" class="text-success text-decoration-none fw-bold">התחברי כאן</a>
+        </p>
+      </div>
+    </form>
+    
+  </div>
+</div>

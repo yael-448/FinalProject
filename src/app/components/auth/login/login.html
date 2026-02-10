@@ -1,0 +1,43 @@
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+  <div class="login-card shadow-lg border-0">
+    
+    <div class="login-header text-center">
+      <div class="icon-circle mb-3">
+        <i class="bi bi-person-lock"></i>
+      </div>
+      <h2 class="fw-bold">ברוכים הבאים</h2>
+      <p class="text-muted">התחברי כדי לראות את המתנות השוות</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form p-4">
+      <div class="mb-4">
+        <label class="form-label fw-semibold">אימייל</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+          <input type="email" name="email" [(ngModel)]="loginData.email" 
+                 class="form-control border-start-0 bg-light" placeholder="name@example.com" required>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">סיסמה</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-key"></i></span>
+          <input type="password" name="password" [(ngModel)]="loginData.password" 
+                 class="form-control border-start-0 bg-light" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.valid" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
+        התחברות למערכת
+      </button>
+
+      <div class="text-center mt-4">
+        <p class="mb-0">עוד לא רשומה? 
+          <a routerLink="/register" class="text-primary text-decoration-none fw-bold">הצטרפי עכשיו</a>
+        </p>
+      </div>
+    </form>
+    
+  </div>
+</div>

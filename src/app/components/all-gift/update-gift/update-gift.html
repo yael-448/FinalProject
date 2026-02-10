@@ -1,0 +1,122 @@
+<!-- <div class="container py-5">
+  <div class="card border-0 shadow-lg mx-auto update-card">
+    <div class="card-header border-0 p-4 text-center bg-warning text-dark">
+      <h3 class="fw-bold mb-0">✨ עריכת פרטי מתנה</h3>
+    </div>
+    
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4" *ngIf="giftForm.value.imageUrl">
+        <img [src]="giftForm.value.imageUrl" class="img-preview shadow-sm" alt="Preview">
+      </div>
+
+      <form [formGroup]="giftForm" (ngSubmit)="submitForm()">
+        
+        <div class="form-floating mb-3">
+          <input type="text" id="giftName" formControlName="name" class="form-control" placeholder="שם">
+          <label for="giftName">שם המתנה</label>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="number" id="price" formControlName="ticketPrice" class="form-control" placeholder="מחיר">
+              <label for="price">מחיר כרטיס (₪)</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="number" id="catId" formControlName="categoryId" class="form-control" placeholder="קטגוריה">
+              <label for="catId">קוד קטגוריה</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="number" id="donor" formControlName="donorId" class="form-control" placeholder="תורם">
+          <label for="donor">קוד תורם</label>
+        </div>
+
+        <div class="form-floating mb-4">
+          <input type="text" id="imgUrl" formControlName="imageUrl" class="form-control" placeholder="URL">
+          <label for="imgUrl">קישור לתמונה (URL)</label>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" [disabled]="giftForm.invalid" class="btn btn-warning btn-lg btn-rounded fw-bold shadow-sm">
+            💾 שמור שינויים
+          </button>
+          <button type="button" class="btn btn-light btn-rounded" (click)="cancel()">
+            ביטול וחזרה
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> -->
+
+<div class="container py-5">
+  <div class="card border-0 shadow-lg mx-auto" style="max-width: 700px;">
+    <div class="card-header border-0 p-4 text-center bg-warning text-dark">
+      <h3 class="fw-bold mb-0">✨ עריכת פרטי מתנה</h3>
+    </div>
+
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4" *ngIf="giftForm.value.imageUrl">
+        <img [src]="giftForm.value.imageUrl" class="img-thumbnail shadow-sm" style="max-height: 150px;" alt="Preview">
+      </div>
+
+      <form [formGroup]="giftForm" (ngSubmit)="submitForm()">
+        
+        <div class="form-floating mb-3">
+          <input type="text" id="giftName" formControlName="name" class="form-control" placeholder="שם">
+          <label for="giftName">שם המתנה</label>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="number" id="price" formControlName="ticketPrice" class="form-control" placeholder="מחיר">
+              <label for="price">מחיר כרטיס (₪)</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <select id="categoryId" formControlName="categoryId" class="form-select">
+                <option [ngValue]="null" disabled>בחר קטגוריה</option>
+                <option *ngFor="let cat of categories" [value]="cat.id">
+                  {{ cat.name }}
+                </option>
+              </select>
+              <label for="categoryId">קטגוריה</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-floating mb-3">
+          <select id="donorId" formControlName="donorId" class="form-select">
+            <option [ngValue]="null" disabled>בחר תורם</option>
+            <option *ngFor="let donor of donors" [value]="donor.id">
+              {{ donor.name }}
+            </option>
+          </select>
+          <label for="donorId">תורם המתנה</label>
+        </div>
+
+        <div class="form-floating mb-4">
+          <input type="text" id="imgUrl" formControlName="imageUrl" class="form-control" placeholder="URL">
+          <label for="imgUrl">קישור לתמונה (URL)</label>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" [disabled]="giftForm.invalid" class="btn btn-warning btn-lg fw-bold shadow-sm">
+            💾 שמור שינויים
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()">
+            ביטול וחזרה
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
