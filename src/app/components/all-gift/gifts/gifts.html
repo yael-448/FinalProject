@@ -1,160 +1,71 @@
-<!-- 
-<div class="container mt-4" dir="rtl">
+<div class="p-4" dir="rtl">
   
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold text-primary">🎁 קטלוג המתנות שלנו</h2>
-    <button *ngIf="isManager" class="btn btn-success rounded-pill px-4" (click)="router.navigate(['/gifts/add'])">
-      ➕ הוספת מתנה חדשה
-    </button>
+  <div class="flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <h2 class="text-900 font-bold m-0 text-3xl">🎁 קטלוג המתנות</h2>
+    <div class="flex gap-2">
+      <p-button *ngIf="isRaffleStarted" label="לצפייה בתוצאות" icon="pi pi-trophy" severity="success" [rounded]="true" routerLink="/results"></p-button>
+      <p-button *ngIf="isManager" label="הוספת מתנה" icon="pi pi-plus" severity="info" [outlined]="true" [rounded]="true" (onClick)="router.navigate(['/gifts/add'])"></p-button>
+    </div>
   </div>
 
-
-  <div class="card shadow-sm border-0 mb-4 p-3 bg-light">
-    <div class="row g-3">
-      <div class="col-md-3">
-        <label class="form-label fw-bold">חיפוש שם:</label>
-        <input type="text" class="form-control" [(ngModel)]="searchName" (input)="applyFilters()" placeholder="חפש מתנה...">
+  <div class="surface-card p-4 shadow-2 border-round mb-5">
+    <div class="grid formgrid p-fluid">
+      <div class="field col-12 md:col-4">
+        <label class="font-bold block mb-2">חיפוש חופשי</label>
+        <input pInputText type="text" [(ngModel)]="searchName" (input)="applyFilters()" placeholder="מה בא לך להגריל?" />
       </div>
-      <div class="col-md-3">
-        <label class="form-label fw-bold">קטגוריה:</label>
-        <select class="form-select" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+      <div class="field col-12 md:col-4">
+        <label class="font-bold block mb-2">קטגוריה</label>
+        <select class="p-inputtext" [(ngModel)]="selectedCategory" (change)="applyFilters()">
           <option [value]="0">כל הקטגוריות</option>
           <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
         </select>
       </div>
-      <div class="col-md-3">
-        <label class="form-label fw-bold">מיון לפי:</label>
-        <select class="form-select" [(ngModel)]="sortOrder" (change)="applyFilters()">
+      <div class="field col-12 md:col-4">
+        <label class="font-bold block mb-2">מיון לפי מחיר</label>
+        <select class="p-inputtext" [(ngModel)]="sortOrder" (change)="applyFilters()">
           <option value="none">ללא מיון</option>
-          <option value="price_asc">מחיר: נמוך לגבוה</option>
-          <option value="price_desc">מחיר: גבוה לנמוך</option>
-          <option value="name">שם (א-ת)</option>
+          <option value="price_asc">מהזול ליקר</option>
+          <option value="price_desc">מהיקר לזול</option>
         </select>
       </div>
-      
-     <div *ngIf="isManager" class="admin-filters row g-3 mb-4 p-3 bg-light rounded shadow-sm">
-  <h5 class="fw-bold">חיפוש מתקדם :</h5>
-  
-  <div class="col-md-6">
-    <div class="form-floating">
-      <input type="text" class="form-control" id="donorSearch" 
-             [(ngModel)]="searchDonor" (input)="applyFilters()" placeholder="שם תורם">
-      <label for="donorSearch">🔍 חפש לפי שם תורם</label>
     </div>
   </div>
 
-  <div class="col-md-6">
-    <div class="form-floating">
-      <input type="number" class="form-control" id="purchasersSearch" 
-             [(ngModel)]="minPurchasers" (input)="applyFilters()" placeholder="מינימום רוכשים">
-      <label for="purchasersSearch">👥 מינימום רוכשים (מ-X ומעלה)</label>
-    </div>
-  </div>
-</div>
-
-  <div *ngIf="isLoading" class="text-center my-5">
-    <div class="spinner-border text-primary"></div>
+  <div *ngIf="isLoading" class="flex justify-content-center my-8">
+    <p-progressSpinner></p-progressSpinner>
   </div>
 
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4" *ngIf="!isLoading">
-    <div class="col" *ngFor="let gift of filteredGifts">
-      <div class="card h-100 shadow-sm border-0">
-        <div class="position-relative">
-          <img [src]="gift.imageUrl || 'assets/default-gift.png'" class="card-img-top" style="height: 200px; object-fit: cover;">
-          <span class="badge bg-primary position-absolute top-0 start-0 m-2">{{gift.ticketPrice}} ₪</span>
-        </div>
-        <div class="card-body">
-          <h5 class="card-title fw-bold">{{gift.name}}</h5>
-          <p class="mb-1"><span class="badge bg-light text-secondary border">📁 {{gift.category?.name}}</span></p>
-          <p class="text-muted small">{{gift.description}}</p>
-
-          
-          <div *ngIf="isManager" class="alert alert-info py-2 px-3 mb-0 small">
-            <div><strong>תורם:</strong> {{gift.donor?.name}}</div>
-            <div><strong>טלפון:</strong> {{gift.donor?.phone}}</div>
+  <div class="grid" *ngIf="!isLoading">
+    <div class="col-12 sm:col-6 md:col-4 lg:col-3 p-3" *ngFor="let gift of filteredGifts">
+      <p-card class="h-full shadow-1 hover:shadow-4 transition-duration-300">
+        <ng-template pTemplate="header">
+          <div class="relative">
+            <img [src]="gift.imageUrl || 'assets/default-gift.png'" alt="gift" class="w-full border-round-top" style="height: 200px; object-fit: cover;">
+            <p-tag [value]="gift.ticketPrice + ' ₪'" severity="warn" class="absolute top-0 right-0 m-2 text-lg"></p-tag>
           </div>
-        </div>
-        <div class="card-footer bg-white border-0 pb-3">
-          <div class="d-grid gap-2">
-            <button *ngIf="!isManager" class="btn btn-outline-primary rounded-pill" (click)="addToCart(gift)">🛒 הוספה לסל</button>
-            <div *ngIf="isManager" class="d-flex gap-2">
-              <button class="btn btn-warning btn-sm flex-grow-1" (click)="router.navigate(['/gifts/edit', gift.id])">עריכה</button>
-              <button (click)="delete(gift.id, gift.name)" class="btn btn-danger">
-  <i class="bi bi-trash"></i> מחק
-</button>
+        </ng-template>
+
+        <div class="flex flex-column h-full">
+          <span class="text-xl font-bold text-900 mb-2">{{gift.name}}</span>
+          <p class="text-600 line-height-3 mb-4 flex-grow-1" style="height: 60px; overflow: hidden;">{{gift.description}}</p>
+          
+          <div class="mt-auto">
+            <p-button *ngIf="!isManager" 
+                      [label]="isRaffleStarted ? 'המכירה הסתיימה' : 'הוספה לסל'" 
+                      [icon]="isRaffleStarted ? 'pi pi-lock' : 'pi pi-shopping-cart'" 
+                      [styleClass]="'w-full p-button-raised' + (isRaffleStarted ? ' p-button-secondary' : '')"
+                      [disabled]="isRaffleStarted"
+                      (onClick)="addToCart(gift)">
+            </p-button>
+
+            <div *ngIf="isManager" class="flex gap-2">
+              <p-button icon="pi pi-pencil" severity="warn" (onClick)="router.navigate(['/gifts/edit', gift.id])" class="flex-grow-1"></p-button>
+              <p-button icon="pi pi-trash" severity="danger" (onClick)="delete(gift.id, gift.name)"></p-button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div> -->
-
-<div class="container mt-4" dir="rtl">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold text-primary">🎁 קטלוג המתנות</h2>
-    <div class="d-flex gap-2">
-      <button *ngIf="isRaffleStarted" class="btn btn-success rounded-pill px-4" routerLink="/results">
-        🏆 לצפייה בתוצאות ההגרלה
-      </button>
-      <button *ngIf="isManager" class="btn btn-outline-success rounded-pill px-4" (click)="router.navigate(['/gifts/add'])">
-        ➕ הוספת מתנה
-      </button>
-    </div>
-  </div>
-
-  <div class="card shadow-sm border-0 mb-4 p-3 bg-light">
-    <div class="row g-3">
-      <div class="col-md-4">
-        <label class="form-label fw-bold">חיפוש חופשי:</label>
-        <input type="text" class="form-control" [(ngModel)]="searchName" (input)="applyFilters()" placeholder="מה בא לך להגריל?">
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">קטגוריה:</label>
-        <select class="form-select" [(ngModel)]="selectedCategory" (change)="applyFilters()">
-          <option [value]="0">הכל</option>
-          <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
-        </select>
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">מיון:</label>
-        <select class="form-select" [(ngModel)]="sortOrder" (change)="applyFilters()">
-          <option value="none">ללא</option>
-          <option value="price_asc">מחיר: נמוך לגבוה</option>
-          <option value="price_desc">מחיר: גבוה לנמוך</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <div *ngIf="isLoading" class="text-center my-5"><div class="spinner-border text-primary"></div></div>
-
-  <div class="row row-cols-1 row-cols-md-3 g-4" *ngIf="!isLoading">
-    <div class="col" *ngFor="let gift of filteredGifts">
-      <div class="card h-100 shadow-sm border-0">
-        <img [src]="gift.imageUrl || 'assets/default-gift.png'" class="card-img-top" style="height: 220px; object-fit: cover;">
-        <div class="card-body">
-          <div class="d-flex justify-content-between">
-            <h5 class="fw-bold">{{gift.name}}</h5>
-            <span class="text-primary fw-bold">{{gift.ticketPrice}} ₪</span>
-          </div>
-          <p class="text-muted small mt-2">{{gift.description}}</p>
-        </div>
-        <div class="card-footer bg-white border-0 pb-3">
-          <button *ngIf="!isManager" 
-                  class="btn w-100 rounded-pill" 
-                  [ngClass]="isRaffleStarted ? 'btn-secondary' : 'btn-primary'"
-                  [disabled]="isRaffleStarted"
-                  (click)="addToCart(gift)">
-            {{ isRaffleStarted ? '🚫 המכירה הסתיימה' : '🛒 הוספה לסל' }}
-          </button>
-
-          <div *ngIf="isManager" class="d-flex gap-2">
-            <button class="btn btn-warning btn-sm flex-grow-1" (click)="router.navigate(['/gifts/edit', gift.id])">עריכה</button>
-            <button class="btn btn-danger btn-sm" (click)="delete(gift.id, gift.name)">מחק</button>
-          </div>
-        </div>
-      </div>
+      </p-card>
     </div>
   </div>
 </div>
