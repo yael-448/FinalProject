@@ -1,4 +1,4 @@
-<p>admin-raffle works!</p>
+<!-- 
 <div class="container mt-4" dir="rtl">
   <div class="card p-4 shadow-sm mb-4 bg-primary text-white">
     <h3>סה"כ הכנסות מהמכירה: {{ totalIncome | currency:'ILS' }}</h3>
@@ -38,6 +38,123 @@
         <div class="card-body">
           <h6 class="card-title">{{ w.giftName }}</h6>
           <p class="card-text fw-bold text-success">הזוכה: {{ w.winnerName }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+
+<!-- 
+<div class="container mt-5 main-wrapper" dir="rtl">
+  
+  <div class="card p-4 shadow-lg mb-5 income-card-gradient text-white border-0 rounded-4">
+    <h3 class="mb-0 fw-bold">סה"כ הכנסות מהמכירה: {{ totalIncome | currency:'ILS' }}</h3>
+  </div>
+
+  <h4 class="mb-4 fw-bold gradient-text">ניהול הגרלות לפי מתנה</h4>
+  
+  <div class="table-gradient-border mb-5">
+    <div class="table-responsive bg-white rounded-4">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">שם המתנה</th>
+            <th class="text-center">סטטוס</th>
+            <th class="text-center">פעולה</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let g of gifts">
+            <td class="ps-4 fw-bold gradient-text">{{ g.name }}</td>
+            <td class="text-center">
+              <span *ngIf="isGiftDrawn(g.id)" class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">
+                ✅ הוגרלה
+              </span>
+              <span *ngIf="!isGiftDrawn(g.id)" class="badge bg-light text-muted border rounded-pill px-3">
+                ⏳ ממתינה
+              </span>
+            </td>
+            <td class="text-center">
+              <button (click)="runRaffle(g.id)" 
+                      [disabled]="isGiftDrawn(g.id)"
+                      class="btn raffle-btn">
+                🎲 הגרל כעת
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h4 class="mt-5 mb-4 fw-bold gradient-text">דוח זוכים נוכחי</h4>
+  <div class="row">
+    <div class="col-md-4" *ngFor="let w of winners">
+      <div class="card winner-card shadow-sm mb-3 border-0">
+        <div class="card-body text-center">
+          <h6 class="card-title text-muted mb-2">{{ w.giftName }}</h6>
+          <p class="card-text fs-5 fw-bold gradient-text">הזוכה: {{ w.winnerName }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<div class="container mt-5 main-wrapper" dir="rtl">
+  
+  <div class="card p-4 shadow-lg income-card-gradient text-white border-0 rounded-4">
+    <h3 class="mb-0 fw-bold text-center">סה"כ הכנסות מהמכירה: {{ totalIncome | currency:'ILS' }}</h3>
+  </div>
+
+  <div class="table-container-custom">
+    <h4 class="mb-4 fw-bold gradient-text">ניהול הגרלות לפי מתנה</h4>
+    
+    <div class="table-gradient-border mb-5">
+      <div class="table-responsive bg-white rounded-4">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-4 py-3">שם המתנה</th>
+              <th class="text-center py-3" style="width: 25%;">סטטוס</th>
+              <th class="text-center py-3" style="width: 25%;">פעולה</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let g of gifts">
+              <td class="ps-4 fw-bold gradient-text gift-name-cell">{{ g.name }}</td>
+              <td class="text-center">
+                <span *ngIf="isGiftDrawn(g.id)" class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2">
+                  ✅ הוגרלה
+                </span>
+                <span *ngIf="!isGiftDrawn(g.id)" class="badge bg-light text-muted border rounded-pill px-3 py-2">
+                  ⏳ ממתינה
+                </span>
+              </td>
+              <td class="text-center">
+                <button (click)="runRaffle(g.id)" 
+                        [disabled]="isGiftDrawn(g.id)"
+                        class="btn raffle-btn">
+                  🎲 הגרל כעת
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h4 class="mt-5 mb-4 fw-bold gradient-text">דוח זוכים נוכחי</h4>
+    <div class="row">
+      <div class="col-md-4" *ngFor="let w of winners">
+        <div class="card winner-card shadow-sm mb-4 border-0">
+          <div class="card-body text-center p-4">
+            <h6 class="card-title text-muted mb-2 small">{{ w.giftName }}</h6>
+            <p class="card-text fs-5 fw-bold gradient-text mb-0">הזוכה: {{ w.winnerName }}</p>
+          </div>
         </div>
       </div>
     </div>

@@ -1,0 +1,72 @@
+/* הגבלת רוחב הטבלה למראה מקצועי */
+.table-gradient-border {
+  max-width: 1000px; /* שומר על הטבלה ברוחב נעים לעין */
+  padding: 4px;
+  background: linear-gradient(45deg, #007bff, #00d4ff, #007bff);
+  background-size: 200% 200%;
+  animation: gradient-animation 5s ease infinite;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+}
+
+/* מיכל הכפתורים - סידור גדלים */
+.filter-glass-container {
+  display: flex;
+  gap: 12px;
+  padding: 8px 18px;
+  /* background: rgba(226, 209, 209, 0.9); */
+  backdrop-filter: blur(10px);
+  /* border-radius: 50px; */
+  /* box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1); */
+  /* border: 1px solid #e0f2ff; */
+}
+
+/* כפתורים מעט יותר קטנים כדי שיתאימו לפרופורציה */
+.filter-btn {
+  border: none;
+  background: linear-gradient(45deg, #007bff, #00d4ff);
+  background-size: 200% 200%;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: button-gradient 4s ease infinite;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 198, 255, 0.3);
+}
+
+/* טקסט כחול תכלת מתחלף */
+/* טקסט כחול-תכלת מתחלף - תיקון הפרדה */
+.gradient-text {
+  background: linear-gradient(90deg, #0056b3, #00a8cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block; /* שינינו מ-inline-block ל-block כדי שהם ירדו שורה */
+  font-weight: 600;
+  line-height: 1.2; /* מוסיף מרווח נעים בין השורות */
+}
+/* שאר האנימציות והעיצובים נשארים אותו דבר */
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes button-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.blue-icon { color: #007bff !important; }
+.custom-badge { background-color: #e3f2fd; color: #007bff; border: 1px solid #b3e5fc; }
+.table-responsive { border: none !important; overflow: hidden; }

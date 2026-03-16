@@ -38,6 +38,10 @@
   </div>
 </div> -->
 
+
+
+
+<!-- 
 <div class="container mt-5" dir="rtl">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -94,6 +98,153 @@
     
     <div *ngIf="purchases.length === 0" class="text-center py-5">
       <p class="fs-4 text-muted">עדיין לא בוצעו רכישות במערכת.</p>
+    </div>
+  </div>
+</div> -->
+
+
+
+
+<!-- 
+<div class="container mt-5 main-wrapper" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="text-primary fw-bold mb-0">🛒 ניהול רכישות</h2>
+      <p class="text-muted">צפייה בכל ההזמנות שבוצעו במערכת</p>
+    </div>
+
+  <div class="d-flex justify-content-center my-4">
+  <div class="filter-glass-container">
+    <button class="filter-btn" (click)="sortByPrice()">
+      <i class="bi bi-gem"></i> היקרה ביותר
+    </button>
+    <button class="filter-btn" (click)="sortByPopularity()">
+      <i class="bi bi-fire"></i> הכי הרבה פריטים
+    </button>
+    <button class="filter-btn reset-btn" (click)="resetList()">
+      <i class="bi bi-arrow-clockwise"></i> רענן
+    </button>
+  </div>
+</div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">טוען נתונים...</p>
+  </div>
+
+  <div class="table-gradient-border" *ngIf="!isLoading">
+    <div class="table-responsive bg-white rounded-4">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">תאריך ושעה</th>
+            <th>פרטי הרוכש</th>
+            <th>פירוט מתנות</th>
+            <th class="text-center">סה"כ לתשלום</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of purchases">
+            <td class="ps-4">
+              <div class="fw-bold gradient-text">{{ p.createdAt | date:'dd/MM/yyyy' }}</div>
+              <div class="small gradient-text">{{ p.createdAt | date:'HH:mm' }}</div>
+            </td>
+            <td>
+              <div class="fw-bold gradient-text">{{ p.user?.firstName }} {{ p.user?.lastName }}</div>
+              <div class="small gradient-text">
+                <i class="bi bi-envelope-fill blue-icon"></i> {{ p.user?.email }}
+              </div>
+              <div class="small gradient-text">
+                <i class="bi bi-telephone-fill blue-icon"></i> {{ p.user?.phone || 'אין טלפון' }}
+              </div>
+            </td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <span *ngFor="let item of p.cart?.items" class="badge custom-badge rounded-pill px-3">
+                  {{ item.gift?.name || 'מתנה' }} <span class="fw-bold">x{{ item.quantity }}</span>
+                </span>
+              </div>
+            </td>
+            <td class="text-center">
+              <span class="fs-5 fw-bold gradient-text">{{ p.totalAmount }} ₪</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="purchases.length === 0" class="text-center py-5">
+        <p class="fs-4 text-muted">עדיין לא בוצעו רכישות במערכת.</p>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<div class="container mt-5 main-wrapper" dir="rtl">
+  
+  <div class="text-center mb-5">
+    <h2 class="text-primary fw-bold mb-0">🛒 ניהול רכישות</h2>
+    <p class="text-muted">צפייה בכל ההזמנות שבוצעו במערכת</p>
+  </div>
+
+  <div class="d-flex justify-content-center mb-4">
+    <div class="filter-glass-container">
+      <button class="filter-btn" (click)="sortByPrice()">
+        <i class="bi bi-gem"></i> היקרה ביותר
+      </button>
+      <button class="filter-btn" (click)="sortByPopularity()">
+        <i class="bi bi-fire"></i> הכי הרבה פריטים
+      </button>
+      <button class="filter-btn reset-btn" (click)="resetList()">
+        <i class="bi bi-arrow-clockwise"></i> רענן
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">טוען נתונים...</p>
+  </div>
+
+  <div class="table-gradient-border mx-auto" *ngIf="!isLoading">
+    <div class="table-responsive bg-white rounded-4">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">תאריך ושעה</th>
+            <th>פרטי הרוכש</th>
+            <th>פירוט מתנות</th>
+            <th class="text-center">סה"כ לתשלום</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of purchases">
+            <td class="ps-4">
+              <div class="fw-bold gradient-text">{{ p.createdAt | date:'dd/MM/yyyy' }}</div>
+              <div class="small gradient-text">{{ p.createdAt | date:'HH:mm' }}</div>
+            </td>
+            <td>
+              <div class="fw-bold gradient-text">{{ p.user?.firstName }} {{ p.user?.lastName }}</div>
+              <div class="small gradient-text"><i class="bi bi-envelope-fill blue-icon"></i> {{ p.user?.email }}</div>
+              <div class="small gradient-text"><i class="bi bi-telephone-fill blue-icon"></i> {{ p.user?.phone || 'אין טלפון' }}</div>
+            </td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <span *ngFor="let item of p.cart?.items" class="badge custom-badge rounded-pill px-3">
+                  {{ item.gift?.name || 'מתנה' }} <span class="fw-bold">x{{ item.quantity }}</span>
+                </span>
+              </div>
+            </td>
+            <td class="text-center">
+              <span class="fs-5 fw-bold gradient-text">{{ p.totalAmount }} ₪</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="purchases.length === 0" class="text-center py-5">
+        <p class="fs-4 text-muted">עדיין לא בוצעו רכישות במערכת.</p>
+      </div>
     </div>
   </div>
 </div>

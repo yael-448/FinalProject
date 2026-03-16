@@ -7,13 +7,13 @@ import { PurchaseService } from '../../services/purchase';
 import { RaffleService } from '../../services/raffle';
 import { ButtonModule } from 'primeng/button';
 import { BadgeModule } from 'primeng/badge';
-
+import { AvatarModule } from 'primeng/avatar';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule, ButtonModule, BadgeModule],
+  imports: [CommonModule, RouterModule, ButtonModule, BadgeModule, AvatarModule],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
+  styleUrls: ['./navbar.css']
 })
 export class NavbarComponent implements OnInit, OnDestroy {
   showCartPopup = false;
@@ -67,26 +67,27 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {}
 
-  onCartClick() {
-    if (this.isRaffleStarted) return;
-    const user = this.authService.currentUser();
-    if (!user) {
-      this.showLoginPopup = true;
-      return;
-    }
-    
-    let userId = (user as any).id || (user as any).userId || 1;
-    this.cartService.getCart(userId).subscribe({
-      next: (cart) => {
-        this.cart = cart;
-        this.showCartPopup = true;
-      },
-      error: () => {
-        this.cart = null;
-        this.showCartPopup = true;
-      }
-    });
+ onCartClick() {
+  console.log("ניסיון מעבר לסל. מצב הגרלה:", this.isRaffleStarted); 
+
+  // 1. אם ההגרלה התחילה, אנחנו לא מאפשרים להיכנס לסל
+  if (this.isRaffleStarted) {
+    alert("המכירה הסתיימה, לא ניתן לגשת לסל.");
+    return;
   }
+
+  // 2. בדיקה אם המשתמש מחובר
+  const user = this.authService.currentUser();
+  if (!user) {
+    console.log("משתמש לא מחובר, מעבר לדף התחברות");
+    this.router.navigate(['/login']);
+    return;
+  }
+
+  // 3. ניווט לדף הסל (במקום לשנות משתנה של פופ-אפ)
+  console.log("מנווט לדף הסל...");
+  this.router.navigate(['/cart']); 
+}
 
   logout() {
     this.authService.logout(); 
@@ -97,7 +98,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     if (this.isRaffleStarted) return;
     this.giftCartLoading = true;
     this.cartService.getCart(userId).subscribe({
-      next: (cart) => {
+      next: (cart: any) => {
         this.giftCart = cart;
         this.giftCartLoading = false;
         this.showGiftCartPopup = true;

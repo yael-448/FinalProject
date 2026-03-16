@@ -1,31 +1,170 @@
-<nav class="surface-overlay py-3 px-6 shadow-2 flex align-items-center justify-content-between sticky top-0 z-5" dir="rtl">
+<!-- <nav class="surface-card p-4 shadow-2 flex align-items-center justify-content-between sticky top-0 z-5 border-bottom-1 border-200" dir="rtl">
+    
     <div class="flex align-items-center gap-3" style="cursor: pointer" routerLink="/gifts">
-        <img src="assets/logo.png" alt="logo" height="40">
-        <span class="text-2xl font-bold text-primary">מכירה סינית</span>
+        <img src="assets/logo.png" alt="logo" height="45" class="drop-shadow-1">
+        <span class="text-3xl font-black text-blue-700 tracking-tight">מכירה סינית</span>
     </div>
 
     <div class="hidden lg:flex align-items-center gap-4">
-        <a routerLink="/gifts" class="no-underline text-700 font-bold hover:text-primary transition-colors">כל המתנות</a>
-        <a routerLink="/results" class="no-underline text-green-600 font-bold">🏆 תוצאות</a>
+        <a routerLink="/gifts" class="no-underline text-800 font-semibold px-3 py-2 border-round hover:surface-100 transition-colors">
+            <i class="pi pi-th-large ml-2"></i>כל המתנות
+        </a>
+        <a routerLink="/results" class="no-underline text-green-600 font-bold px-3 py-2 border-round hover:bg-green-50">
+            🏆 תוצאות
+        </a>
         
         <ng-container *ngIf="authService.isManager()">
-            <a routerLink="/admin/raffle" class="no-underline text-orange-500 font-bold">🎲 הגרלה</a>
-            <a routerLink="/admin/purchases" class="no-underline text-700">📊 רכישות</a>
+            <a routerLink="/admin/raffle" class="no-underline text-orange-600 font-bold px-3 py-2 border-round hover:bg-orange-50">
+                🎲 הגרלה
+            </a>
+            <a routerLink="/admin/purchases" class="no-underline text-700 font-semibold px-3 py-2 border-round hover:surface-100">
+                📊 רכישות
+            </a>
         </ng-container>
     </div>
 
     <div class="flex align-items-center gap-4">
-        <div class="relative cursor-pointer" (click)="onCartClick()" *ngIf="!authService.isManager()">
+        
+        <div class="relative flex align-items-center justify-content-center cursor-pointer p-2 border-circle hover:surface-100 transition-colors" 
+             (click)="onCartClick()" *ngIf="!authService.isManager()">
             <i class="pi pi-shopping-cart text-3xl text-700"></i>
-            <p-badge *ngIf="(cartService.cartCount$ | async) as count" [value]="count.toString()" severity="danger" class="absolute -top-1 -right-1"></p-badge>
+            <p-badge *ngIf="(cartService.cartCount$ | async) as count" 
+                     [value]="count.toString()" 
+                     severity="danger" 
+                     styleClass="absolute" 
+                     [style]="{'top': '-2px', 'right': '-2px'}">
+            </p-badge>
+        </div>
+
+        <div *ngIf="authService.currentUser() as user; else loginBtn" class="flex align-items-center gap-3 bg-blue-50 py-1 pr-1 pl-3 border-round-right-3xl border-round-left-3xl shadow-1">
+            <p-avatar [label]="user.name.charAt(0).toUpperCase()" shape="circle" styleClass="bg-blue-500 text-white font-bold"></p-avatar>
+            
+            <div class="flex flex-column justify-content-center">
+                <span class="text-xs text-600 line-height-1">שלום,</span>
+                <span class="text-blue-900 font-bold line-height-2">{{user.name}}</span>
+            </div>
+            
+            <div class="border-left-1 border-300 h-2rem mx-1"></div>
+            
+            <button pButton icon="pi pi-power-off" class="p-button-rounded p-button-text p-button-danger p-button-sm" 
+                    title="התנתק" (click)="logout()"></button>
+        </div>
+
+        <ng-template #loginBtn>
+            <p-button label="התחברות" icon="pi pi-user" routerLink="/login" size="small" styleClass="p-button-raised p-button-rounded font-bold px-4"></p-button>
+        </ng-template>
+    </div>
+</nav> -->
+
+
+
+
+<!-- <nav class="p-3 shadow-2 flex align-items-center justify-content-between sticky top-0 z-5 bg-white border-bottom-1 border-100" dir="rtl" style="min-height: 100px;">
+    
+    <div class="flex align-items-center gap-3" style="cursor: pointer" routerLink="/gifts">
+        <img src="/image/8.jpg" alt="logo" class="logo-circle">
+        <span class="text-5xl font-black gradient-text tracking-tight mx-2">מכירה סינית</span>
+    </div>
+
+    <div class="hidden lg:flex align-items-center gap-5">
+        <a routerLink="/gifts" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text flex align-items-center">
+            <i class="pi pi-gift ml-3 text-4xl blue-icon"></i> כל המתנות
+        </a>
+        <a routerLink="/results" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+            🏆 תוצאות
+        </a>
+
+        <ng-container *ngIf="authService.isManager()">
+            <a routerLink="/admin/raffle" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+                🎲 הגרלה
+            </a>
+            <a routerLink="/admin/purchases" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+                📊 רכישות
+            </a>
+        </ng-container>
+    </div>
+
+    <div class="flex align-items-center gap-4">
+        
+        <div class="relative flex align-items-center justify-content-center cursor-pointer p-3 border-circle bg-blue-50 hover:bg-blue-100 transition-colors" 
+             (click)="onCartClick()" *ngIf="!authService.isManager()">
+            <i class="pi pi-shopping-cart text-4xl text-blue-600"></i>
+            <p-badge *ngIf="(cartService.cartCount$ | async) as count" 
+                     [value]="count.toString()" 
+                     styleClass="cart-badge-blue">
+            </p-badge>
         </div>
 
         <div *ngIf="authService.currentUser() as user; else loginBtn" class="flex align-items-center gap-3">
-            <span class="hidden md:block font-medium">שלום, {{user.name}}</span>
-            <p-button label="התנתק" severity="danger" [outlined]="true" size="small" (onClick)="logout()"></p-button>
+            <div class="flex flex-column text-right">
+                <span class="text-sm text-500 font-semibold">שלום,</span>
+                <span class="gradient-text font-bold text-2xl">{{user.name}}</span>
+            </div>
+            
+            <button pButton (click)="logout()" class="p-button-rounded p-button-text p-button-lg logout-btn">
+                <i class="pi pi-power-off gradient-text font-bold text-4xl"></i>
+            </button>
         </div>
+
         <ng-template #loginBtn>
-            <p-button label="התחברות" icon="pi pi-user" routerLink="/login" size="small"></p-button>
+            <p-button label="התחברות" routerLink="/login" styleClass="p-button-raised p-button-rounded bg-blue-600 border-none text-xl px-5 py-2"></p-button>
+        </ng-template>
+    </div>
+</nav> -->
+
+
+
+<nav class="p-3 shadow-2 flex align-items-center justify-content-between sticky top-0 z-5 bg-white border-bottom-1 border-100" dir="rtl" style="min-height: 100px;">
+    
+    <div class="flex align-items-center gap-3" style="cursor: pointer" routerLink="/gifts">
+        <img src="/image/200.png" alt="logo" class="logo-circle">
+        <span class="text-5xl font-black gradient-text tracking-tight mx-2">מכירה סינית</span>
+    </div>
+<div class="hidden lg:flex align-items-center gap-5">
+    <a routerLink="/gifts" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text flex align-items-center">
+        <i class="pi pi-gift ml-3 text-4xl blue-icon" style="color: #3b82f6 !important;"></i> כל המתנות
+    </a>
+    <a routerLink="/results" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+        🏆 תוצאות
+    </a>
+
+    <ng-container *ngIf="authService.isManager()">
+        <a routerLink="/admin/raffle" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+            🎲 הגרלה
+        </a>
+        <a routerLink="/admin/purchases" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+            📊 רכישות
+        </a>
+        <a routerLink="/donors" class="no-underline font-bold text-3xl px-3 py-2 border-round-xl hover:bg-blue-50 transition-all gradient-text">
+            🤝 תורמים
+        </a>
+    </ng-container>
+</div>
+
+    <div class="flex align-items-center gap-4">
+        
+        <div class="relative flex align-items-center justify-content-center cursor-pointer p-3 border-circle bg-blue-50 hover:bg-blue-100 transition-colors" 
+              (click)="onCartClick()" *ngIf="!authService.isManager()">
+            <i class="pi pi-shopping-cart text-4xl text-blue-600"></i>
+            <p-badge *ngIf="(cartService.cartCount$ | async) as count" 
+                      [value]="count.toString()" 
+                      styleClass="cart-badge-blue">
+            </p-badge>
+        </div>
+
+        <div *ngIf="authService.currentUser() as user; else loginBtn" class="flex align-items-center gap-3">
+            <div class="flex flex-column text-right">
+                <span class="text-sm text-500 font-semibold">שלום,</span>
+                <span class="gradient-text font-bold text-2xl">{{user.name}}</span>
+            </div>
+            
+            <button pButton (click)="logout()" class="p-button-rounded p-button-text p-button-lg logout-btn">
+                <i class="pi pi-power-off gradient-text font-bold text-4xl"></i>
+            </button>
+        </div>
+
+        <ng-template #loginBtn>
+            <p-button label="התחברות" routerLink="/login" styleClass="p-button-raised p-button-rounded bg-blue-600 border-none text-xl px-5 py-2"></p-button>
         </ng-template>
     </div>
 </nav>

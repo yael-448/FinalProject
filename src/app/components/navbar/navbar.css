@@ -1,46 +1,43 @@
-/* .navbar {
-  height: 80px;
-  direction: rtl;
-  transition: all 0.3s ease;
+
+.logo-circle {
+    width: 145px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3b82f6;
 }
 
-.logo-img {
-  height: 45px;
-  width: auto;
+
+/* צביעת העיגול של המספר בכחול */
+::ng-deep .cart-badge-blue .p-badge {
+    background-color: #3b82f6 !important; /* כחול */
+    color: white !important;
+    border: 2px solid white !important;
+    min-width: 1.5rem !important;
+    height: 1.5rem !important;
+    line-height: 1.5rem !important;
 }
 
-.nav-link {
-  margin: 0 15px;
-  color: #4a4e69 !important;
-  position: relative;
-  
-  &.active {
-    color: #4f46e5 !important;
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background-color: #4f46e5;
-    }
-  }
-  
-  &:hover {
-    color: #4f46e5 !important;
-  }
+/* האייקון של העגלה */
+.pi-shopping-cart {
+    color: #3b82f6 !important;
 }
 
-.user-section {
-  border-right: 1px solid #eee;
-  padding-right: 20px;
-}
-
-@media (max-width: 991px) {
-  .user-section {
-    border-right: none;
-    padding-right: 0;
-    margin-top: 15px;
-  }
+/* .logo-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3b82f6;
 } */
+
+.gradient-text {
+    background: linear-gradient(to right, #1e3a8a, #3b82f6, #60a5fa, #1e3a8a);
+    background-size: 200% auto;
+    color: transparent !important;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine { to { background-position: 200% center; } }

@@ -54,15 +54,19 @@
   </div>
 </div> -->
 
-<div class="container py-5">
-  <div class="card border-0 shadow-lg mx-auto" style="max-width: 700px;">
-    <div class="card-header border-0 p-4 text-center bg-warning text-dark">
+
+
+<!-- <div class="container py-3" dir="rtl">
+  <div class="card border-0 shadow-lg mx-auto" style="max-width: 600px; border-radius: 20px; overflow: hidden;">
+    <div class="card-header border-0 p-4 text-center text-white" 
+         style="background: linear-gradient(45deg, #0d47a1, #42a5f5);">
       <h3 class="fw-bold mb-0">✨ עריכת פרטי מתנה</h3>
     </div>
 
     <div class="card-body p-4 p-md-5">
       <div class="text-center mb-4" *ngIf="giftForm.value.imageUrl">
-        <img [src]="giftForm.value.imageUrl" class="img-thumbnail shadow-sm" style="max-height: 150px;" alt="Preview">
+        <img [src]="'image/' + giftForm.value.imageUrl" class="img-preview shadow-sm" 
+             alt="Preview" (error)="$event.target.src='image/8.jpg'">
       </div>
 
       <form [formGroup]="giftForm" (ngSubmit)="submitForm()">
@@ -84,9 +88,7 @@
             <div class="form-floating">
               <select id="categoryId" formControlName="categoryId" class="form-select">
                 <option [ngValue]="null" disabled>בחר קטגוריה</option>
-                <option *ngFor="let cat of categories" [value]="cat.id">
-                  {{ cat.name }}
-                </option>
+                <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
               </select>
               <label for="categoryId">קטגוריה</label>
             </div>
@@ -96,9 +98,7 @@
         <div class="form-floating mb-3">
           <select id="donorId" formControlName="donorId" class="form-select">
             <option [ngValue]="null" disabled>בחר תורם</option>
-            <option *ngFor="let donor of donors" [value]="donor.id">
-              {{ donor.name }}
-            </option>
+            <option *ngFor="let donor of donors" [value]="donor.id">{{ donor.name }}</option>
           </select>
           <label for="donorId">תורם המתנה</label>
         </div>
@@ -109,7 +109,8 @@
         </div>
 
         <div class="d-grid gap-2">
-          <button type="submit" [disabled]="giftForm.invalid" class="btn btn-warning btn-lg fw-bold shadow-sm">
+          <button type="submit" [disabled]="giftForm.invalid" class="btn btn-primary btn-lg fw-bold shadow-sm border-0"
+                  style="background: #1976d2;">
             💾 שמור שינויים
           </button>
           <button type="button" class="btn btn-outline-secondary" (click)="cancel()">
@@ -118,5 +119,61 @@
         </div>
       </form>
     </div>
+  </div>
+</div> -->
+
+
+
+<div class="form-card" dir="rtl">
+  <div class="blue-header">
+    <h4 class="fw-bold mb-0">✨ עריכת פרטי מתנה</h4>
+  </div>
+
+  <div class="p-3">
+    <div class="img-preview-box" *ngIf="giftForm.value.imageUrl">
+      <img [src]="'image/' + giftForm.value.imageUrl" (error)="$event.target.src='image/8.jpg'">
+    </div>
+
+    <form [formGroup]="giftForm" (ngSubmit)="submitForm()">
+      
+      <div class="mb-3">
+        <label class="form-label small fw-bold text-primary">שם המתנה</label>
+        <input type="text" formControlName="name" class="form-control" placeholder="הכנס שם מתנה">
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <label class="form-label small fw-bold text-primary">מחיר כרטיס (₪)</label>
+          <input type="number" formControlName="ticketPrice" class="form-control">
+        </div>
+        <div class="col-6">
+          <label class="form-label small fw-bold text-primary">קטגוריה</label>
+          <select formControlName="categoryId" class="form-select">
+            <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small fw-bold text-primary">תורם</label>
+        <select formControlName="donorId" class="form-select">
+          <option *ngFor="let donor of donors" [value]="donor.id">{{ donor.name }}</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label small fw-bold text-primary">שם קובץ תמונה</label>
+        <input type="text" formControlName="imageUrl" class="form-control" placeholder="למשל: 1.jpg">
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" [disabled]="giftForm.invalid" class="btn-save-blue">
+          💾 שמור שינויים
+        </button>
+        <button type="button" class="btn btn-link text-secondary btn-sm" (click)="cancel()">
+          ביטול
+        </button>
+      </div>
+    </form>
   </div>
 </div>

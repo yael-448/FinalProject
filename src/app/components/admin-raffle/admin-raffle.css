@@ -1,0 +1,177 @@
+/* 
+.gradient-text {
+  background: linear-gradient(90deg, #0056b3, #00a8cc, #0056b3);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+  display: inline-block;
+}
+
+.income-card-gradient {
+  background: linear-gradient(-45deg, #007bff, #00d4ff, #0056b3);
+  background-size: 400% 400%;
+  animation: gradient-animation 10s ease infinite;
+}
+
+
+.table-gradient-border {
+  padding: 4px;
+  background: linear-gradient(45deg, #007bff, #00d4ff, #007bff);
+  background-size: 200% 200%;
+  animation: gradient-animation 5s ease infinite;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+}
+
+
+.raffle-btn {
+  background: linear-gradient(45deg, #007bff, #00d4ff);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 6px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.raffle-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+  color: white;
+}
+
+.raffle-btn:disabled {
+  background: #e9ecef;
+  color: #adb5bd;
+}
+
+
+.winner-card {
+  border-radius: 15px;
+  background: #f8fdff;
+  border: 1px solid #e0f2ff !important;
+  transition: transform 0.3s ease;
+}
+
+.winner-card:hover {
+  transform: scale(1.03);
+}
+
+
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+
+.table-responsive {
+  border: none !important;
+  overflow: hidden;
+} */
+/* --- אנימציות רקע וטקסט --- */
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* --- טקסט כחול תכלת מתחלף --- */
+.gradient-text {
+  background: linear-gradient(90deg, #0056b3, #00a8cc, #0056b3);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+  display: inline-block;
+  font-weight: 800;
+}
+
+/* --- מיכל הטבלה - צר וממורכז --- */
+.table-container-custom {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.table-gradient-border {
+  padding: 3px;
+  background: linear-gradient(45deg, #007bff, #00d4ff, #007bff);
+  background-size: 200% 200%;
+  animation: gradient-animation 5s ease infinite;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 123, 255, 0.2);
+}
+
+/* --- עיצוב הטבלה וביטול פסים מיותרים --- */
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead tr {
+  border-bottom: 2px solid #e9ecef !important; /* פס רק מתחת לכותרת */
+}
+
+.table tbody tr td {
+  border: none !important; /* בלי פסים בין השורות */
+  padding: 15px 10px; /* ריווח פנימי נעים */
+}
+
+/* הגדלת פונט לשם המתנה */
+.gift-name-cell {
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+}
+
+/* --- כרטיס הכנסות עליון --- */
+.income-card-gradient {
+  max-width: 900px;
+  margin: 0 auto 40px auto;
+  background: linear-gradient(-45deg, #007bff, #00d4ff, #0056b3);
+  background-size: 400% 400%;
+  animation: gradient-animation 10s ease infinite;
+}
+
+/* --- כפתור הגרלה משודרג --- */
+.raffle-btn {
+  background: linear-gradient(45deg, #007bff, #00d4ff);
+  color: white !important;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.raffle-btn:hover:not(:disabled) {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 168, 204, 0.4);
+}
+
+.raffle-btn:disabled {
+  background: #f1f3f5;
+  color: #adb5bd !important;
+}
+
+/* --- כרטיסי זוכים --- */
+.winner-card {
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #eef2f7 !important;
+  transition: all 0.3s ease;
+}
+
+.winner-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 123, 255, 0.12);
+}

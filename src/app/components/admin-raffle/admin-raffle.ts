@@ -9,7 +9,8 @@ import { Router } from '@angular/router';
   selector: 'app-admin-raffle',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './admin-raffle.html'
+  templateUrl: './admin-raffle.html',
+  styleUrls: ['./admin-raffle.css']
 })
 export class AdminRaffleComponent implements OnInit {
   private raffleSrv = inject(RaffleService);

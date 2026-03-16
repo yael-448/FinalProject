@@ -1,0 +1,78 @@
+body, html {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Assistant', sans-serif !important;
+}
+
+* {
+    color: #000 !important;
+}
+
+a, button, label, input, select, textarea, .p-button-label, .p-button-icon {
+    color: #000 !important;
+}
+
+.p-button {
+    background: #fff !important;
+    border: 1px solid #000 !important;
+    color: #000 !important;
+}
+
+.p-badge {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+.p-avatar {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+/* Remove all colored backgrounds */
+.surface-card, .surface-ground, .bg-primary, .bg-blue-50, .bg-warning, .bg-white {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+/* Navbar minimalist styling */
+nav {
+    background: #fff !important;
+    color: #000 !important;
+    border-bottom: 1px solid #000 !important;
+}
+
+/* Remove box shadows for minimalist look */
+.shadow-1, .shadow-2, .shadow-lg {
+    box-shadow: none !important;
+}
+
+/* Remove border radius for minimalist look */
+.border-round, .border-round-xl, .border-round-2xl, .border-round-3xl, .border-round-left-3xl, .border-round-right-3xl {
+    border-radius: 0 !important;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6, p, span, div {
+    color: #000 !important;
+    font-weight: 400 !important;
+}
+
+/* Remove colored text classes */
+.text-blue-700, .text-green-600, .text-orange-600, .text-700, .text-800, .text-900, .text-blue-900, .text-pink-400, .text-600 {
+    color: #000 !important;
+}
+
+/* PrimeNG theme overrides */
+::ng-deep .p-button {
+    background: #fff !important;
+    border: 1px solid #000 !important;
+    color: #000 !important;
+}
+::ng-deep .p-badge {
+    background: #000 !important;
+    color: #fff !important;
+}
+::ng-deep .p-avatar {
+    background: #000 !important;
+    color: #fff !important;
+}

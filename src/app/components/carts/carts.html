@@ -1,122 +1,327 @@
-<!-- <div class="cart-container">
-  <h2>סל הקניות שלי</h2>
-  @if (cart && cart.items && cart.items.length > 0) {
-    <table class="cart-table">
-      <thead>
-        <tr>
-          <th>תמונה</th>
-          <th>מוצר</th>
-          <th>מחיר</th>
-          <th>כמות</th>
-          <th>סה"כ</th>
-          <th>פעולות</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of cart.items; track item.cartItemId) {
-          <tr>
-            <td><img [src]="item.imageUrl" alt="{{item.giftName}}" style="width:60px; height:60px; object-fit:cover; border-radius:8px;"></td>
-            <td>{{ item.giftName }}</td>
-            <td>{{ item.giftPrice }} ₪</td>
-            <td>
-              <button (click)="updateQuantity(item, -1)">-</button>
-              {{ item.quantity }}
-              <button (click)="updateQuantity(item, 1)">+</button>
-            </td>
-            <td>{{ item.totalPrice }} ₪</td>
-            <td><button (click)="removeItem(item.cartItemId)">מחק</button></td>
-          </tr>
-        }
-      </tbody>
-    </table>
-    <h3>סה"כ לתשלום: {{ cart.totalCartPrice }} ₪</h3>
-  } @else {
-    <p>הסל ריק</p>
-  }
-  <div class="checkout-section mt-4 text-center">
-  <button class="btn btn-success btn-lg shadow" (click)="checkout()">
-    ✅ אישור רכישה וסיום
-  </button>
-</div>
-</div> --><div class="container mt-5" dir="rtl">
-  <div class="card shadow-lg border-0 rounded-4">
-    <div class="card-header bg-white p-4 border-bottom d-flex align-items-center">
-      <h2 class="fw-bold mb-0 text-dark">🛒 סל הקניות שלי</h2>
-    </div>
+<!-- <div class="card-body p-4 bg-faded" dir="rtl">
+  <ng-container *ngIf="cart && cart.items && cart.items.length > 0; else emptyCartTemplate">
+    
+    <div class="d-flex flex-column gap-3 mb-4">
+      <div *ngFor="let item of cart.items" 
+           class="p-3 bg-white border rounded-4 shadow-sm d-flex align-items-center justify-content-between flex-wrap">
+        
+        <div class="d-flex align-items-center gap-4 flex-grow-1">
+          <div class="position-relative">
+            <img [src]="'image/' + (item.imageUrl || '8.jpg')" 
+                 [alt]="item.giftName"
+                 class="rounded-3 shadow-sm border" 
+                 style="width:100px; height:100px; object-fit:cover;"
+                 (error)="$event.target.src='image/8.jpg'">
+            <p-badge [value]="item.quantity" severity="danger" class="position-absolute top-0 start-100 translate-middle"></p-badge>
+          </div>
 
-    <div class="card-body p-0">
-      <!-- בדיקה אם יש פריטים בסל -->
-      <ng-container *ngIf="cart && cart.items && cart.items.length > 0; else emptyCartTemplate">
-        <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
-              <tr>
-                <th class="ps-4">תמונה</th>
-                <th>מוצר</th>
-                <th>מחיר</th>
-                <th class="text-center">כמות</th>
-                <th>סה"כ</th>
-                <th class="text-center">פעולות</th>
-              </tr>
-            </thead>
-           <tbody>
-  <tr *ngFor="let item of cart.items">
-    <td class="ps-4">
-      <!-- שימוש בשדה imageUrl ישירות מהפריט -->
-      <img [src]="item.imageUrl || 'assets/default-gift.png'" 
-           class="rounded-3 shadow-sm" 
-           style="width:80px; height:80px; object-fit:cover;">
-    </td>
-    <td>
-      <!-- שימוש ב-giftName וב-giftId מה-Model -->
-      <div class="fw-bold fs-5 text-dark">{{ item.giftName }}</div>
-      <small class="text-muted">קוד מוצר: {{ item.giftId }}</small>
-    </td>
-    <td class="fs-5">{{ item.giftPrice }} ₪</td>
-    <td>
-      <div class="d-flex justify-content-center align-items-center gap-2">
-        <button class="btn btn-sm btn-outline-secondary rounded-circle px-2" (click)="updateQuantity(item, -1)">-</button>
-        <span class="fw-bold fs-5 px-3">{{ item.quantity }}</span>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle px-2" (click)="updateQuantity(item, 1)">+</button>
-      </div>
-    </td>
-    <td class="fw-bold text-primary fs-5">
-      <!-- שימוש בשדה totalPrice שמגיע כבר מחושב מהשרת -->
-      {{ item.totalPrice }} ₪
-    </td>
-    <td class="text-center">
-      <!-- שימוש ב-cartItemId כפי שמופיע ב-Interface -->
-      <button class="btn btn-danger btn-sm rounded-pill px-4 shadow-sm" (click)="removeItem(item.cartItemId)">
-        מחק
-      </button>
-    </td>
-  </tr>
-</tbody>
-          </table>
+          <div>
+            <h4 class="fw-bold mb-1 text-dark">{{ item.giftName }}</h4>
+            <div class="text-muted small mb-2">קוד מוצר: {{ item.giftId }}</div>
+            <div class="fs-5 fw-bold text-primary">{{ item.giftPrice }} ₪ <span class="text-muted fw-normal fs-6">ליחידה</span></div>
+          </div>
         </div>
 
-        <!-- סיכום סל -->
-        <div class="p-4 bg-light d-flex justify-content-between align-items-center">
-          <div>
-            <h3 class="fw-bold mb-0">סה"כ לתשלום: 
-  <span class="text-success ms-2">{{ cart.totalCartPrice }} ₪</span>
-</h3>
+        <div class="d-flex align-items-center gap-5 mt-3 mt-md-0">
+          <div class="text-center">
+            <label class="d-block small text-muted mb-1">כמות</label>
+            <div class="d-flex align-items-center border rounded-pill px-2 bg-light">
+              <button pButton icon="pi pi-minus" class="p-button-text p-button-sm text-secondary" (click)="updateQuantity(item, -1)"></button>
+              <span class="px-3 fw-bold fs-5">{{ item.quantity }}</span>
+              <button pButton icon="pi pi-plus" class="p-button-text p-button-sm text-secondary" (click)="updateQuantity(item, 1)"></button>
+            </div>
           </div>
-          <button class="btn btn-success btn-lg px-5 rounded-pill shadow-sm fw-bold" (click)="checkout()">
-            💳 בצע תשלום וסיים
+
+          <div class="text-end" style="min-width: 100px;">
+            <label class="d-block small text-muted mb-1">סה"כ</label>
+            <div class="fw-bold fs-4 text-success">{{ item.totalPrice }} ₪</div>
+          </div>
+
+          <button pButton icon="pi pi-trash" 
+                  class="p-button-rounded p-button-danger p-button-text p-button-lg" 
+                  (click)="removeItem(item.cartItemId)"
+                  pTooltip="הסר מהסל">
           </button>
         </div>
-      </ng-container>
-
-      <!-- טמפלייט לסל ריק -->
-      <ng-template #emptyCartTemplate>
-        <div class="text-center py-5">
-          <div class="display-1 text-muted opacity-25 mb-3">🛒</div>
-          <h4 class="text-muted fw-bold">הסל שלך עדיין ריק...</h4>
-          <p class="text-muted">זה הזמן להוסיף כמה מתנות שוות!</p>
-          <a routerLink="/gifts" class="btn btn-primary mt-3 px-5 rounded-pill shadow">חזרה לקטלוג המתנות</a>
-        </div>
-      </ng-template>
+      </div>
     </div>
-  </div>
+
+    <div class="sticky-bottom bg-white p-4 border-top shadow-lg rounded-top-4 mx-n4 mb-n4 mt-5">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted fs-5">לתשלום סופי:</span>
+          <h2 class="fw-bold text-dark mb-0 d-inline-block ms-3">{{ cart.totalCartPrice }} ₪</h2>
+        </div>
+        <button pButton label="בצע תשלום וסיים" 
+                icon="pi pi-credit-card" 
+                class="p-button-success p-button-lg px-5 rounded-pill shadow fw-bold" 
+                (click)="checkout()">
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCartTemplate>
+    <div class="text-center py-5">
+      <div class="display-1 text-muted opacity-25 mb-3">🛒</div>
+      <h4 class="text-muted fw-bold">הסל שלך עדיין ריק...</h4>
+      <p class="text-muted">זה הזמן להוסיף כמה מתנות שוות!</p>
+    <button pButton 
+        label="חזרה לקטלוג המתנות" 
+        class="p-button-outlined rounded-pill mt-3" 
+        routerLink="/gifts">
+</button>
+    </div>
+  </ng-template>
+</div> -->
+
+<!-- 
+
+<div class="card-body p-4 bg-faded" dir="rtl">
+  <ng-container *ngIf="cart && cart.items && cart.items.length > 0; else emptyCartTemplate">
+    
+    
+
+    <div class="d-flex flex-column gap-3 mb-4">
+      <div *ngFor="let item of cart.items" 
+           class="p-3 bg-white cart-item-card shadow-sm d-flex align-items-center justify-content-between flex-wrap">
+        
+        <div class="d-flex align-items-center gap-4 flex-grow-1">
+          <div class="position-relative">
+           <img [src]="item.imageUrl ? 'assets/image/' + item.imageUrl : 'assets/image/8.jpg'" 
+     [alt]="item.giftName"
+     class="rounded-3 shadow-sm border" 
+     style="width:110px; height:110px; object-fit:cover;"
+     (error)="$event.target.src='assets/image/8.jpg'">
+                 [alt]="item.giftName"
+                 class="rounded-3 shadow-sm border" 
+                 style="width:110px; height:110px; object-fit:cover;"
+                 (error)="$event.target.src='assets/image/8.jpg'">
+            <p-badge [value]="item.quantity" severity="info" class="position-absolute top-0 start-100 translate-middle"></p-badge>
+          </div>
+
+          <div>
+            <h4 class="fw-bold mb-1 item-title">{{ item.giftName }}</h4>
+            <div class="fs-5 fw-bold blue-icon">{{ item.giftPrice }} ₪ <span class="text-muted fw-normal fs-6">ליחידה</span></div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-5 mt-3 mt-md-0">
+          <div class="text-center">
+            <label class="d-block small text-muted mb-1 font-bold">כמות</label>
+            <div class="d-flex align-items-center border-2 border-blue-100 rounded-pill px-2 bg-blue-50">
+              <button pButton icon="pi pi-minus" class="p-button-text p-button-sm quantity-btn" (click)="updateQuantity(item, -1)"></button>
+              <span class="px-3 fw-bold fs-5 item-title">{{ item.quantity }}</span>
+              <button pButton icon="pi pi-plus" class="p-button-text p-button-sm quantity-btn" (click)="updateQuantity(item, 1)"></button>
+            </div>
+          </div>
+
+          <div class="text-end" style="min-width: 120px;">
+            <label class="d-block small text-muted mb-1 font-bold">סה"כ</label>
+            <div class="fw-bold fs-4 gradient-text-blue">{{ item.totalPrice }} ₪</div>
+          </div>
+
+          <button pButton icon="pi pi-trash" 
+                  class="p-button-rounded p-button-text p-button-lg text-blue-400 hover:text-red-500 transition-colors" 
+                  (click)="removeItem(item.cartItemId)"
+                  pTooltip="הסר מהסל">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom bg-white p-4 border-top shadow-lg rounded-top-4 mx-n4 mb-n4 mt-5">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted fs-5">לתשלום סופי:</span>
+          <h2 class="gradient-text-blue mb-0 d-inline-block ms-3 text-5xl">{{ cart.totalCartPrice }} ₪</h2>
+        </div>
+        <button pButton label="בצע תשלום וסיים" 
+                icon="pi pi-credit-card" 
+                class="checkout-btn p-button-lg px-5 rounded-pill shadow-lg fw-bold" 
+                (click)="checkout()">
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCartTemplate>
+    <div class="text-center py-5">
+      <div class="display-1 blue-icon opacity-25 mb-3"><i class="pi pi-shopping-cart" style="font-size: 5rem"></i></div>
+      <h4 class="item-title fw-bold">הסל שלך עדיין ריק...</h4>
+      <p class="text-muted">זה הזמן לבחור את המתנות המנצחות שלך!</p>
+      <button pButton 
+              label="חזרה לקטלוג המתנות" 
+              icon="pi pi-arrow-right"
+              class="p-button-outlined p-button-rounded mt-3 border-blue-500 text-blue-600" 
+              routerLink="/gifts">
+      </button>
+    </div>
+  </ng-template>
+</div> -->
+
+
+
+
+
+<!-- <div class="card-body p-4 bg-faded" dir="rtl">
+  <ng-container *ngIf="cart && cart.items && cart.items.length > 0; else emptyCartTemplate">
+    
+    <div class="d-flex flex-column gap-3 mb-4">
+      <div *ngFor="let item of cart.items" 
+           class="p-3 bg-white cart-item-card shadow-sm d-flex align-items-center justify-content-between flex-wrap">
+        
+        <div class="d-flex align-items-center gap-4 flex-grow-1">
+          <div class="position-relative">
+  <img [src]="item.imageUrl ? 'assets/image/' + item.imageUrl : 'assets/image/8.jpg'" 
+       [alt]="item.giftName"
+       class="rounded-3 shadow-sm border" 
+       style="width:110px; height:110px; object-fit:cover;">
+  
+  <p-badge [value]="item.quantity" severity="info" class="position-absolute top-0 start-100 translate-middle"></p-badge>
+</div>
+
+          <div>
+            <h4 class="fw-bold mb-1 item-title">{{ item.giftName }}</h4>
+            <div class="fs-5 fw-bold blue-icon">{{ item.giftPrice }} ₪ 
+              <span class="text-muted fw-normal fs-6">ליחידה</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-5 mt-3 mt-md-0">
+          <div class="text-center">
+            <label class="d-block small text-muted mb-1 font-bold">כמות</label>
+            <div class="d-flex align-items-center border-2 border-blue-100 rounded-pill px-2 bg-blue-50">
+              <button pButton icon="pi pi-minus" class="p-button-text p-button-sm quantity-btn" 
+                      (click)="updateQuantity(item, -1)"></button>
+              <span class="px-3 fw-bold fs-5 item-title">{{ item.quantity }}</span>
+              <button pButton icon="pi pi-plus" class="p-button-text p-button-sm quantity-btn" 
+                      (click)="updateQuantity(item, 1)"></button>
+            </div>
+          </div>
+
+          <div class="text-end" style="min-width: 120px;">
+            <label class="d-block small text-muted mb-1 font-bold">סה"כ</label>
+            <div class="fw-bold fs-4 gradient-text-blue">{{ item.totalPrice }} ₪</div>
+          </div>
+
+          <button pButton icon="pi pi-trash" 
+                  class="p-button-rounded p-button-text p-button-lg text-blue-400 hover:text-red-500 transition-colors" 
+                  (click)="removeItem(item.cartItemId)"
+                  pTooltip="הסר מהסל">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom bg-white p-4 border-top shadow-lg rounded-top-4 mx-n4 mb-n4 mt-5">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted fs-5">לתשלום סופי:</span>
+          <h2 class="gradient-text-blue mb-0 d-inline-block ms-3 text-5xl">{{ cart.totalCartPrice }} ₪</h2>
+        </div>
+        <button pButton label="בצע תשלום וסיים" 
+                icon="pi pi-credit-card" 
+                class="checkout-btn p-button-lg px-5 rounded-pill shadow-lg fw-bold" 
+                (click)="checkout()">
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCartTemplate>
+    <div class="text-center py-5">
+      <div class="display-1 blue-icon opacity-25 mb-3">
+        <i class="pi pi-shopping-cart" style="font-size: 5rem"></i>
+      </div>
+      <h4 class="item-title fw-bold">הסל שלך עדיין ריק...</h4>
+      <p class="text-muted">זה הזמן לבחור את המתנות המנצחות שלך!</p>
+      <button pButton 
+              label="חזרה לקטלוג המתנות" 
+              icon="pi pi-arrow-right"
+              class="p-button-outlined p-button-rounded mt-3 border-blue-500 text-blue-600" 
+              routerLink="/gifts">
+      </button>
+    </div>
+  </ng-template>
+</div> -->
+
+
+
+<div class="card-body p-4 bg-faded" dir="rtl">
+  <ng-container *ngIf="cart && cart.items && cart.items.length > 0; else emptyCartTemplate">
+    
+    <div class="d-flex flex-column gap-3 mb-4">
+      <!-- שימוש ב-trackBy קריטי כאן למניעת רינדור מיותר -->
+      <div *ngFor="let item of cart.items; trackBy: trackByFn" 
+           class="p-3 bg-white cart-item-card shadow-sm d-flex align-items-center justify-content-between flex-wrap rounded-3 border">
+        
+        <div class="d-flex align-items-center gap-4 flex-grow-1">
+          <div class="position-relative" style="width: 110px; height: 110px; flex-shrink: 0;">
+            <img [src]="item.imageUrl" 
+                 [alt]="item.giftName"
+                 class="rounded-3 shadow-sm border" 
+                 style="width:100%; height:100%; object-fit:cover; display: block;"
+                 loading="lazy"
+                 (error)="handleImageError($event)">
+            
+            <p-badge [value]="item.quantity" severity="info" class="position-absolute top-0 start-100 translate-middle"></p-badge>
+          </div>
+
+          <div>
+            <h4 class="fw-bold mb-1 item-title">{{ item.giftName }}</h4>
+            <div class="fs-5 fw-bold blue-icon">{{ item.giftPrice }} ₪ 
+              <span class="text-muted fw-normal fs-6">ליחידה</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-5 mt-3 mt-md-0">
+          <div class="text-center">
+            <label class="d-block small text-muted mb-1 font-bold">כמות</label>
+            <div class="d-flex align-items-center border-2 border-blue-100 rounded-pill px-2 bg-blue-50">
+              <button pButton icon="pi pi-minus" class="p-button-text p-button-sm quantity-btn" 
+                      (click)="updateQuantity(item, -1)"></button>
+              <span class="px-3 fw-bold fs-5 item-title" style="min-width: 30px; display: inline-block;">{{ item.quantity }}</span>
+              <button pButton icon="pi pi-plus" class="p-button-text p-button-sm quantity-btn" 
+                      (click)="updateQuantity(item, 1)"></button>
+            </div>
+          </div>
+
+          <div class="text-end" style="min-width: 100px;">
+            <label class="d-block small text-muted mb-1 font-bold">סה"כ</label>
+            <div class="fw-bold fs-4 gradient-text-blue">{{ item.totalPrice }} ₪</div>
+          </div>
+
+          <button pButton icon="pi pi-trash" 
+                  class="p-button-rounded p-button-text p-button-lg text-danger" 
+                  (click)="removeItem(item.cartItemId)">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- סיכום סל -->
+    <div class="sticky-bottom bg-white p-4 border-top shadow-lg rounded-top-4 mx-n4 mb-n4 mt-5">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="text-muted fs-5">לתשלום סופי:</span>
+          <h2 class="gradient-text-blue mb-0 d-inline-block ms-3 text-5xl fw-bold">{{ cart.totalCartPrice }} ₪</h2>
+        </div>
+        <button pButton label="בצע תשלום וסיים" 
+                icon="pi pi-credit-card" 
+                class="checkout-btn p-button-lg px-5 rounded-pill shadow-lg fw-bold" 
+                (click)="checkout()">
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCartTemplate>
+    <div class="text-center py-5">
+      <h4 class="item-title fw-bold">הסל שלך עדיין ריק...</h4>
+      <button pButton label="חזרה לקטלוג" class="p-button-outlined mt-3" routerLink="/gifts"></button>
+    </div>
+  </ng-template>
 </div>
